@@ -1,0 +1,21 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Items</title>
+</head>
+<body>
+    <h2>Add Item</h2>
+    <form method="post">
+        <input type="text" name="name" placeholder="Name" required>
+        <input type="text" name="color" placeholder="Color" required>
+        <button type="submit">Add</button>
+    </form>
+
+    <h2>Items List</h2>
+    <ul>
+        {% for item in items %}
+            <li>{{ item.name }} - {{ item.color }}</li>
+        {% endfor %}
+    </ul>
+</body>
+</html>

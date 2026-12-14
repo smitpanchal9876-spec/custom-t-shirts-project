@@ -1,0 +1,203 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Track Order</title>
+    <style>
+        body {
+            background: #0b1c2d;
+            font-family: Arial;
+            color: white;
+            margin: 0;
+            padding: 0;
+        }
+
+        .container {
+            width: 80%;
+            margin: 40px auto;
+            background: #1f2f46;
+            padding: 40px;
+            border-radius: 15px;
+            box-shadow: 0 0 20px rgba(0,0,0,0.5);
+        }
+
+        h1 {
+            text-align: center;
+            color: #4db8ff;
+        }
+
+        .order-info {
+            text-align: center;
+            margin-bottom: 30px;
+        }
+
+        .order-info p {
+            margin: 5px;
+        }
+
+        /* Progress Bar */
+        .progress-wrapper {
+            position: relative;
+            margin-top: 40px;
+        }
+
+        .progress-line {
+            position: absolute;
+            top: 15px;
+            left: 5%;
+            width: 90%;
+            height: 4px;
+            background: gray;
+            z-index: 0;
+        }
+
+        .progress-container {
+            display: flex;
+            justify-content: space-between;
+            position: relative;
+            z-index: 1;
+        }
+
+        .step {
+            text-align: center;
+            width: 20%;
+        }
+
+        .circle {
+            width: 30px;
+            height: 30px;
+            border-radius: 50%;
+            background: gray;
+            margin: auto;
+            line-height: 30px;
+        }
+
+        .active {
+            background: #28a745 !important;
+        }
+
+        .step p {
+            margin-top: 8px;
+            font-size: 14px;
+        }
+
+        /* Terms */
+        .terms {
+            margin-top: 50px;
+            background: #16263a;
+            padding: 20px;
+            border-radius: 10px;
+        }
+
+        .terms h2 {
+            color: #4db8ff;
+        }
+
+        .terms ul {
+            padding-left: 20px;
+        }
+
+        .terms li {
+            margin-bottom: 8px;
+        }
+
+        /* Button */
+        .back-btn {
+            display: block;
+            margin: 40px auto 0;
+            background: #007bff;
+            padding: 12px 25px;
+            border-radius: 25px;
+            text-decoration: none;
+            color: white;
+            width: 200px;
+            text-align: center;
+        }
+
+        .back-btn:hover {
+            background: #0056b3;
+        }
+
+        @media (max-width: 768px) {
+            .progress-container {
+                flex-direction: column;
+                align-items: center;
+            }
+
+            .step {
+                width: 100%;
+                margin-bottom: 20px;
+            }
+
+            .progress-line {
+                display: none;
+            }
+        }
+    </style>
+</head>
+<body>
+
+<div class="container">
+    <h1>Track Your Order</h1>
+
+    <div class="order-info">
+        <p><strong>Order ID:</strong> {{ order['id'] }}</p>
+        <p><strong>Current Status:</strong> {{ order['status'] }}</p>
+
+        <!-- Added Quantity and Price -->
+        <p><strong>Price per T-shirt:</strong> ₹{{ order['price'] }}</p>
+        <p><strong>Quantity:</strong> {{ order['quantity'] }}</p>
+
+        <!-- Total Price -->
+        <p><strong>Total Amount:</strong> ₹{{ order['price'] * order['quantity'] }}</p>
+    </div>
+
+    <div class="progress-wrapper">
+        <div class="progress-line"></div>
+
+        <div class="progress-container">
+
+            <div class="step">
+                <div class="circle {% if order['status'] in ['Ordered','Confirmed','Shipped','Out for Delivery','Delivered'] %}active{% endif %}"></div>
+                <p>Ordered</p>
+            </div>
+
+            <div class="step">
+                <div class="circle {% if order['status'] in ['Confirmed','Shipped','Out for Delivery','Delivered'] %}active{% endif %}"></div>
+                <p>Confirmed</p>
+            </div>
+
+            <div class="step">
+                <div class="circle {% if order['status'] in ['Shipped','Out for Delivery','Delivered'] %}active{% endif %}"></div>
+                <p>Shipped</p>
+            </div>
+
+            <div class="step">
+                <div class="circle {% if order['status'] in ['Out for Delivery','Delivered'] %}active{% endif %}"></div>
+                <p>Out for Delivery</p>
+            </div>
+
+            <div class="step">
+                <div class="circle {% if order['status'] == 'Delivered' %}active{% endif %}"></div>
+                <p>Delivered</p>
+            </div>
+
+        </div>
+    </div>
+
+    <div class="terms">
+        <h2>Terms & Conditions</h2>
+        <ul>
+            <li>Delivery time may vary depending on your location.</li>
+            <li>Ensure the shipping address is correct before confirming the order.</li>
+            <li>Orders cannot be cancelled once shipped.</li>
+            <li>Report damaged products within 24 hours of delivery.</li>
+            <li>Refunds are processed within 5-7 working days.</li>
+        </ul>
+    </div>
+
+    <a href="{{ url_for('dashboard') }}" class="back-btn">Back to Dashboard</a>
+
+</div>
+
+</body>
+</html>

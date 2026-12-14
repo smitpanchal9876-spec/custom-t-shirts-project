@@ -1,0 +1,142 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Register | CustomTee</title>
+
+<!-- Bootstrap -->
+<link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+<link href="https://cdn.jsdelivr.net/npm/bootstrap-icons/font/bootstrap-icons.css" rel="stylesheet">
+
+<!-- Google Font -->
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;500;700;900&display=swap" rel="stylesheet">
+
+<style>
+body {
+    font-family: 'Inter', sans-serif;
+    background: #0f172a;
+    min-height: 100vh;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: white;
+}
+
+body::before {
+    content: "";
+    position: fixed;
+    inset: 0;
+    background:
+        radial-gradient(circle at top left, #6366f1, transparent 40%),
+        radial-gradient(circle at bottom right, #f43f5e, transparent 40%);
+    z-index: -1;
+}
+
+.card {
+    background: rgba(255, 255, 255, 0.08);
+    backdrop-filter: blur(20px);
+    border-radius: 30px;
+    padding: 40px;
+    width: 380px;
+    box-shadow: 0 0 60px rgba(0,0,0,0.6);
+    border: 1px solid rgba(255,255,255,0.1);
+}
+
+h3 {
+    text-align: center;
+    font-weight: 800;
+    margin-bottom: 20px;
+    font-size: 28px;
+}
+
+h3 span {
+    background: linear-gradient(90deg, #fbbf24, #f43f5e);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+}
+
+.form-floating > input {
+    background: rgba(255,255,255,0.12);
+    border: none;
+    border-radius: 14px;
+    color: white;
+}
+
+.form-floating > input:focus {
+    box-shadow: 0 0 15px rgba(251,191,36,0.6);
+    background: rgba(255,255,255,0.18);
+}
+
+.form-floating > label {
+    color: #d1d5db;
+}
+
+.btn-custom {
+    background: linear-gradient(90deg, #fbbf24, #f43f5e);
+    border: none;
+    border-radius: 50px;
+    padding: 12px;
+    font-weight: 700;
+    width: 100%;
+    color: black;
+}
+
+a {
+    color: #fbbf24;
+    text-decoration: none;
+}
+</style>
+</head>
+
+<body>
+
+<div class="card">
+
+    <!-- 🔔 FLASH DROP MESSAGE START -->
+    {% with messages = get_flashed_messages(with_categories=true) %}
+      {% if messages %}
+        {% for category, message in messages %}
+          <div class="alert alert-{{ category }} alert-dismissible fade show text-center">
+            {{ message }}
+            <button type="button" class="btn-close" data-bs-dismiss="alert"></button>
+          </div>
+        {% endfor %}
+      {% endif %}
+    {% endwith %}
+    <!-- 🔔 FLASH DROP MESSAGE END -->
+
+    <h3>Create Your <span>Identity</span></h3>
+
+    <form method="POST">
+        <div class="form-floating mb-3">
+            <input type="text" name="name" class="form-control" placeholder="Full Name" required>
+            <label><i class="bi bi-person-fill me-2"></i>Full Name</label>
+        </div>
+
+        <div class="form-floating mb-3">
+            <input type="email" name="email" class="form-control" placeholder="Email" required>
+            <label><i class="bi bi-envelope-fill me-2"></i>Email</label>
+        </div>
+
+        <div class="form-floating mb-3">
+            <input type="password" name="password" class="form-control" placeholder="Password" required>
+            <label><i class="bi bi-lock-fill me-2"></i>Password</label>
+        </div>
+
+        <button type="submit" class="btn btn-custom">
+            <i class="bi bi-person-plus-fill me-2"></i> Register
+        </button>
+    </form>
+
+    <p class="text-center mt-4 opacity-75">
+        Already have an account?
+        <a href="{{ url_for('login') }}">Login</a>
+    </p>
+</div>
+
+<!-- Bootstrap JS (required for dismiss button) -->
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+
+</body>
+</html>

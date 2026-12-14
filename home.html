@@ -1,0 +1,218 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Custom T-shirt — Design Your Identity</title>
+
+<link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;500;700;900&display=swap" rel="stylesheet">
+
+<style>
+* { box-sizing: border-box; margin:0; padding:0; }
+
+body {
+    font-family: 'Inter', sans-serif;
+    color: white;
+    overflow-x: hidden;
+    position: relative;
+}
+
+/* ============================= */
+/* ANIMATED T-SHIRT BACKGROUND */
+/* ============================= */
+body::before {
+    content: "";
+    position: fixed;
+    inset: 0;
+    background: url("https://images.unsplash.com/photo-1521572163474-6864f9cf17ab?auto=format&fit=crop&w=1920&q=80") no-repeat center center;
+    background-size: 120%;
+    z-index: -2;
+    animation: backgroundMove 35s ease-in-out infinite alternate;
+}
+
+/* Dark overlay */
+body::after {
+    content: "";
+    position: fixed;
+    inset: 0;
+    background: rgba(0, 0, 0, 0.65);
+    z-index: -1;
+}
+
+/* Smooth cinematic motion */
+@keyframes backgroundMove {
+    0% {
+        transform: scale(1) translateX(0px) translateY(0px);
+    }
+    50% {
+        transform: scale(1.08) translateX(-20px) translateY(-15px);
+    }
+    100% {
+        transform: scale(1.12) translateX(20px) translateY(15px);
+    }
+}
+
+/* ============================= */
+/* NAVBAR */
+/* ============================= */
+.navbar {
+    background: transparent;
+    padding: 20px 40px;
+    z-index: 3;
+    position: relative;
+}
+
+/* ============================= */
+/* HERO SECTION */
+/* ============================= */
+.hero {
+    min-height: 100vh;
+    display: grid;
+    grid-template-columns: 1.2fr 1fr;
+    align-items: center;
+    padding: 0 6%;
+    position: relative;
+    z-index: 3;
+}
+
+/* LEFT */
+.hero-text h1 {
+    font-size: 4rem;
+    font-weight: 900;
+    line-height: 1.1;
+}
+
+.hero-text span {
+    background: linear-gradient(90deg, #fbbf24, #f43f5e);
+    -webkit-background-clip: text;
+    color: transparent;
+}
+
+.hero-text p {
+    max-width: 420px;
+    margin-top: 20px;
+    opacity: 0.85;
+}
+
+/* BUTTON */
+.btn-glow {
+    background: linear-gradient(90deg, #fbbf24, #f43f5e);
+    border: none;
+    padding: 15px 40px;
+    border-radius: 50px;
+    color: black;
+    font-weight: 700;
+    box-shadow: 0 0 40px rgba(251,191,36,0.5);
+}
+
+/* RIGHT */
+.hero-card {
+    background: rgba(255,255,255,0.08);
+    backdrop-filter: blur(20px);
+    border-radius: 30px;
+    padding: 40px;
+    box-shadow: 0 0 60px rgba(0,0,0,0.5);
+}
+
+/* FEATURES */
+.feature {
+    background: rgba(255,255,255,0.08);
+    padding: 30px;
+    border-radius: 25px;
+    transition: 0.3s;
+}
+
+.feature:hover {
+    transform: translateY(-10px);
+}
+
+/* FOOTER */
+footer {
+    opacity: 0.7;
+    padding: 30px;
+    position: relative;
+    z-index: 3;
+}
+
+/* RESPONSIVE */
+@media(max-width: 992px){
+    .hero{
+        grid-template-columns: 1fr;
+        text-align: center;
+    }
+    .hero-text h1{
+        font-size: 3rem;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<!-- NAV -->
+<nav class="navbar d-flex justify-content-between">
+    <div class="fw-bold fs-4">👕 Custom T-shirt</div>
+    <div>
+        <a href="/admin/login" class="btn btn-sm btn-danger me-2">Admin</a>
+        <a href="/login" class="btn btn-sm btn-outline-light me-2">Login</a>
+        <a href="/register" class="btn btn-sm btn-warning">Start</a>
+    </div>
+</nav>
+
+<!-- HERO -->
+<section class="hero">
+    <div class="hero-text">
+        <h1>
+            Design<br>
+            Your <span>Identity</span>
+        </h1>
+        <p>
+            Fashion is not clothing. It’s expression.
+            Create custom T-shirts that speak for you.
+        </p>
+
+        <div class="mt-4">
+            <a href="/register" class="btn btn-glow">Create Now</a>
+        </div>
+    </div>
+
+    <div class="hero-card">
+        <h3>Your Design, Your Rules</h3>
+        <p class="opacity-75">
+            Create your own custom T-shirt in minutes.  
+            Choose style, color, upload design, and place order.
+        </p>
+    </div>
+</section>
+
+<!-- FEATURES -->
+<section class="container py-5 position-relative" style="z-index:3;">
+    <div class="row g-4">
+        <div class="col-md-4">
+            <div class="feature">
+                <h5>⚡ Real-Time Design</h5>
+                <p class="opacity-75">Instant preview while designing</p>
+            </div>
+        </div>
+        <div class="col-md-4">
+            <div class="feature">
+                <h5>🧵 Premium Fabric</h5>
+                <p class="opacity-75">Comfort meets durability</p>
+            </div>
+        </div>
+        <div class="col-md-4">
+            <div class="feature">
+                <h5>🚀 Fast Fulfillment</h5>
+                <p class="opacity-75">Printed & shipped quickly</p>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- FOOTER -->
+<footer class="text-center">
+    © 2025 Custom T-shirt — Wear who you are.
+</footer>
+
+</body>
+</html>

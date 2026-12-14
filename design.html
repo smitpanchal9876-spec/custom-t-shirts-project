@@ -1,0 +1,341 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Design T-Shirt | Custom T-Shirt</title>
+
+<link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+
+<style>
+body {
+    font-family: 'Inter', sans-serif;
+    background: #0f172a;
+    color: white;
+    overflow-x: hidden;
+    min-height: 100vh;
+}
+
+/* BACKGROUND GLOW */
+body::before {
+    content: "";
+    position: fixed;
+    inset: 0;
+    background:
+        radial-gradient(circle at top left, #6366f1, transparent 40%),
+        radial-gradient(circle at bottom right, #f43f5e, transparent 40%);
+    z-index: -1;
+}
+
+/* NAVBAR */
+.navbar {
+    background: transparent !important;
+    padding: 20px 40px;
+}
+
+.navbar-brand {
+    font-weight: 800;
+    font-size: 1.4rem;
+}
+
+/* GLASS CARD */
+.glass-card {
+    background: rgba(255,255,255,0.08);
+    backdrop-filter: blur(20px);
+    border-radius: 25px;
+    padding: 25px;
+    border: 1px solid rgba(255,255,255,0.1);
+    box-shadow: 0 0 60px rgba(0,0,0,0.6);
+}
+
+.tshirt-box {
+    width: 320px;
+    height: 380px;
+    background: rgba(255,255,255,0.06);
+    border-radius: 16px;
+    margin: auto;
+    position: relative;
+    overflow: hidden;
+    border: 1px solid rgba(255,255,255,0.12);
+}
+
+.tshirt {
+    width: 100%;
+    height: 100%;
+    position: relative;
+}
+
+.design-text {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    cursor: grab;
+    user-select: none;
+    white-space: nowrap;
+    transform-origin: center;
+    font-weight: 700;
+}
+
+.design-text:active { cursor: grabbing; }
+
+.design-image {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    width: 150px;
+    cursor: grab;
+    user-select: none;
+    transform-origin: center;
+}
+
+.design-image:active { cursor: grabbing; }
+
+.btn-glow {
+    border-radius: 50px;
+    padding: 10px 20px;
+    font-weight: 700;
+}
+
+.btn-primary {
+    background: linear-gradient(90deg, #fbbf24, #f43f5e);
+    border: none;
+    color: black;
+}
+
+.btn-success {
+    background: linear-gradient(90deg, #22c55e, #16a34a);
+    border: none;
+    color: black;
+}
+
+.btn-warning {
+    background: linear-gradient(90deg, #f59e0b, #f97316);
+    border: none;
+    color: black;
+}
+
+.form-control, .form-select {
+    background: rgba(255,255,255,0.08);
+    color: white;
+    border: 1px solid rgba(255,255,255,0.12);
+}
+
+.form-control:focus, .form-select:focus {
+    box-shadow: none;
+    border-color: rgba(251,191,36,0.8);
+}
+
+.form-label {
+    color: rgba(255,255,255,0.8);
+}
+</style>
+</head>
+
+<body>
+
+<nav class="navbar d-flex justify-content-between">
+    <span class="navbar-brand">👕 Custom T-Shirt</span>
+</nav>
+
+<div class="container mt-5">
+    <h2 class="text-center mb-4">Design Your T-Shirt 🎨</h2>
+
+    <div class="row">
+
+        <!-- CONTROLS -->
+        <div class="col-md-4">
+            <div class="glass-card">
+
+                <label class="form-label">T-Shirt Color</label>
+                <input type="color" class="form-control form-control-color" id="shirtColor" value="#ffffff">
+
+                <label class="form-label mt-3">Text</label>
+                <input type="text" class="form-control" id="shirtText" placeholder="Your text here">
+
+                <label class="form-label mt-3">Text Color</label>
+                <input type="color" class="form-control form-control-color" id="textColor" value="#000000">
+
+                <label class="form-label mt-3">Font</label>
+                <select class="form-select" id="fontStyle">
+                    <option>Arial</option>
+                    <option>Impact</option>
+                    <option>Georgia</option>
+                    <option>Courier New</option>
+                </select>
+
+                <label class="form-label mt-3">Font Size</label>
+                <input type="range" class="form-range" id="fontSize" min="12" max="72" value="24">
+
+                <label class="form-label mt-3">Text Rotation</label>
+                <input type="range" class="form-range" id="textRotation" min="-180" max="180" value="0">
+
+                <label class="form-label mt-3">Text Style</label>
+                <div class="d-flex gap-2 flex-wrap">
+                    <button class="btn btn-outline-light" onclick="toggleBold()">Bold</button>
+                    <button class="btn btn-outline-light" onclick="toggleItalic()">Italic</button>
+                    <button class="btn btn-outline-light" onclick="toggleUnderline()">Underline</button>
+                    <button class="btn btn-outline-light" onclick="toggleStrike()">Strike</button>
+                    <button class="btn btn-outline-light" onclick="toggleUppercase()">Upper</button>
+                </div>
+
+                <label class="form-label mt-3">Letter Spacing</label>
+                <input type="range" class="form-range" id="letterSpacing" min="0" max="10" value="0">
+
+                <label class="form-label mt-3">Text Background</label>
+                <input type="color" class="form-control form-control-color" id="textBg">
+
+                <label class="form-label mt-3">Outline</label>
+                <input type="range" class="form-range" id="textStroke" min="0" max="4" value="0">
+
+                <label class="form-label mt-3">Upload Image</label>
+                <input type="file" class="form-control" id="imageUpload">
+
+                <hr>
+
+                <label class="form-label">Size</label>
+                <select class="form-select" id="shirtSize">
+                    <option value="S">S</option>
+                    <option value="M" selected>M</option>
+                    <option value="L">L</option>
+                    <option value="XL">XL</option>
+                    <option value="XXL">XXL</option>
+                </select>
+
+                <label class="form-label mt-3">Quantity</label>
+                <input type="number" class="form-control" id="shirtQuantity" value="1" min="1">
+
+                <label class="form-label mt-3">Price (₹)</label>
+                <input type="number" class="form-control" id="shirtPrice" readonly>
+
+                <button class="btn btn-success mt-4 w-100 btn-glow" onclick="nextDesign()">Next</button>
+                <button class="btn btn-warning mt-2 w-100 btn-glow" onclick="resetDesign()">Reset</button>
+
+                <form id="designForm" method="POST" action="/save_design">
+                    <input type="hidden" name="image" id="formImage">
+                    <input type="hidden" name="price" id="formPrice">
+                    <input type="hidden" name="quantity" id="formQuantity">
+                    <input type="hidden" name="size" id="formSize">
+                </form>
+
+            </div>
+        </div>
+
+        <!-- PREVIEW -->
+        <div class="col-md-8 text-center">
+            <div class="tshirt-box" id="tshirtBox">
+                <div class="tshirt" id="tshirtPreview">
+                    <div class="design-text" id="designText">Your Text</div>
+                    <img id="designImage" class="design-image d-none">
+                </div>
+            </div>
+        </div>
+
+    </div>
+</div>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js"></script>
+
+<script>
+const BASE_PRICE = 250;
+
+const text = document.getElementById("designText");
+const shirt = document.getElementById("tshirtPreview");
+const img = document.getElementById("designImage");
+
+let isBold=false,isItalic=false,isUnderline=false,isStrike=false,isUpper=false;
+let textX=0,textY=0,dragText=false,tx=0,ty=0;
+let imgX=0,imgY=0,dragImg=false,ix=0,iy=0;
+
+function getSizeMultiplier(size){
+  switch(size){
+    case "S": return 1;
+    case "M": return 1.1;
+    case "L": return 1.2;
+    case "XL": return 1.3;
+    case "XXL": return 1.4;
+  }
+}
+
+function updatePrice(){
+  // ✅ Price per item only (remove quantity)
+  const multiplier = getSizeMultiplier(shirtSize.value);
+  shirtPrice.value = Math.round(BASE_PRICE * multiplier);
+}
+
+function updateDesign(){
+  shirt.style.backgroundColor = shirtColor.value;
+  text.innerText = shirtText.value || "Your Text";
+  text.style.color = textColor.value;
+  text.style.fontFamily = fontStyle.value;
+  text.style.fontSize = fontSize.value+"px";
+  text.style.fontWeight = isBold?"bold":"normal";
+  text.style.fontStyle = isItalic?"italic":"normal";
+  text.style.letterSpacing = letterSpacing.value+"px";
+  text.style.textDecoration =
+    (isUnderline?"underline ":"")+(isStrike?"line-through":"");
+  text.style.textTransform = isUpper?"uppercase":"none";
+  text.style.backgroundColor = textBg.value || "transparent";
+  text.style.padding = textBg.value?"4px 8px":"0";
+  text.style.webkitTextStroke =
+    textStroke.value>0?textStroke.value+"px black":"0";
+
+  text.style.transform =
+    `translate(-50%,-50%) translate(${textX}px,${textY}px)
+     rotate(${textRotation.value}deg)`;
+
+  updatePrice();
+}
+
+function toggleBold(){isBold=!isBold;updateDesign();}
+function toggleItalic(){isItalic=!isItalic;updateDesign();}
+function toggleUnderline(){isUnderline=!isUnderline;updateDesign();}
+function toggleStrike(){isStrike=!isStrike;updateDesign();}
+function toggleUppercase(){isUpper=!isUpper;updateDesign();}
+
+text.onmousedown=e=>{
+  dragText=true; tx=e.clientX-textX; ty=e.clientY-textY;
+};
+img.onmousedown=e=>{
+  dragImg=true; ix=e.clientX-imgX; iy=e.clientY-imgY;
+};
+document.onmouseup=()=>{dragText=false;dragImg=false;};
+document.onmousemove=e=>{
+  if(dragText){textX=e.clientX-tx;textY=e.clientY-ty;updateDesign();}
+  if(dragImg){imgX=e.clientX-ix;imgY=e.clientY-iy;updateImage();}
+};
+
+imageUpload.onchange=e=>{
+  const r=new FileReader();
+  r.onload=()=>{img.src=r.result;img.classList.remove("d-none");updateImage();}
+  r.readAsDataURL(e.target.files[0]);
+};
+
+function updateImage(){
+  img.style.transform =
+    `translate(-50%,-50%) translate(${imgX}px,${imgY}px)`;
+}
+
+function resetDesign(){ location.reload(); }
+
+function nextDesign(){
+  html2canvas(tshirtBox).then(canvas=>{
+    // ✅ Save price and quantity in sessionStorage
+    sessionStorage.setItem("shirtPrice", shirtPrice.value);
+    sessionStorage.setItem("shirtQuantity", shirtQuantity.value);
+
+    formImage.value = canvas.toDataURL("image/png");
+    formPrice.value = shirtPrice.value;
+    formQuantity.value = shirtQuantity.value;
+    formSize.value = shirtSize.value;
+    designForm.submit();
+  });
+}
+
+// Update on any input
+document.querySelectorAll("input,select")
+  .forEach(el=>el.addEventListener("input",updateDesign));
+
+updateDesign();
+</script>
+
+</body>
+</html>

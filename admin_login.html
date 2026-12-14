@@ -1,0 +1,199 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Admin Login | Custom T-Shirt</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;800&display=swap" rel="stylesheet">
+
+<style>
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+    font-family:'Inter',sans-serif;
+}
+
+body{
+    min-height:100vh;
+    background:linear-gradient(120deg,#4f46e5,#020617,#e11d48);
+    color:white;
+}
+
+/* NAVBAR */
+.navbar{
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+    padding:18px 40px;
+}
+
+.logo{
+    font-size:22px;
+    font-weight:800;
+}
+
+/* SLIDE PANEL */
+.panel{
+    position:fixed;
+    top:-100%;
+    left:0;
+    width:100%;
+    min-height:100vh;
+    background:rgba(15,23,42,0.95);
+    backdrop-filter:blur(20px);
+    padding:40px;
+    transition:0.6s ease;
+    z-index:1000;
+}
+
+.panel.active{
+    top:0;
+}
+
+.box{
+    max-width:420px;
+    margin:80px auto;
+    background:rgba(255,255,255,0.08);
+    padding:30px;
+    border-radius:22px;
+    box-shadow:0 0 40px rgba(0,0,0,0.6);
+}
+
+.box h2{
+    text-align:center;
+    margin-bottom:20px;
+    font-weight:800;
+}
+
+.box input{
+    width:100%;
+    padding:12px;
+    margin-bottom:15px;
+    border-radius:12px;
+    border:none;
+    background:rgba(255,255,255,0.15);
+    color:white;
+}
+
+.box input::placeholder{
+    color:#d1d5db;
+}
+
+.box button{
+    width:100%;
+    padding:12px;
+    border-radius:30px;
+    border:none;
+    background:linear-gradient(90deg,#facc15,#ef4444);
+    font-weight:700;
+    cursor:pointer;
+}
+
+/* FLASH MESSAGE */
+.alert{
+    background:#ef4444;
+    padding:10px;
+    border-radius:10px;
+    text-align:center;
+    margin-bottom:15px;
+    font-weight:600;
+}
+
+/* BACK BUTTON INSIDE PANEL */
+.back-btn{
+    margin-top:15px;
+    background:transparent;
+    border:1px solid rgba(255,255,255,0.4);
+    color:white;
+}
+
+/* BACK BUTTON AT TOP-RIGHT */
+.top-right-back{
+    position:fixed;
+    top:20px;
+    right:20px;
+    padding:10px 16px;
+    font-size:16px;
+    border-radius:8px;
+    border:none;
+    background:rgba(255,255,255,0.2);
+    color:white;
+    cursor:pointer;
+    z-index:2000;
+    backdrop-filter:blur(5px);
+    transition:0.3s ease;
+}
+
+.top-right-back:hover{
+    background:rgba(255,255,255,0.3);
+}
+
+/* CENTER */
+.center{
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    height:70vh;
+}
+
+.center button{
+    padding:16px 40px;
+    font-size:18px;
+    border-radius:50px;
+    border:none;
+    background:linear-gradient(90deg,#facc15,#fb7185);
+    font-weight:800;
+    cursor:pointer;
+}
+</style>
+</head>
+
+<body>
+
+<!-- BACK BUTTON AT TOP-RIGHT -->
+<button class="top-right-back" onclick="window.history.back()">⬅ Back</button>
+
+<!-- ADMIN LOGIN PANEL -->
+<div class="panel" id="adminLogin">
+    <div class="box">
+        <h2>Admin Login</h2>
+
+        <!-- FLASH MESSAGE -->
+        {% with messages = get_flashed_messages(with_categories=true) %}
+          {% if messages %}
+            {% for category, message in messages %}
+              <div class="alert">{{ message }}</div>
+            {% endfor %}
+          {% endif %}
+        {% endwith %}
+
+        <form method="POST" action="/admin/login">
+            <input type="text" name="username" placeholder="Admin Username" required>
+            <input type="password" name="password" placeholder="Admin Password" required>
+            <button type="submit">Login</button>
+        </form>
+
+        <button class="back-btn" onclick="toggleAdmin()">⬅ Back</button>
+    </div>
+</div>
+
+<!-- NAVBAR -->
+<div class="navbar">
+    <div class="logo">👕 Custom T-Shirt (Admin)</div>
+</div>
+
+<!-- CENTER -->
+<div class="center">
+    <button onclick="toggleAdmin()">Open Admin Login</button>
+</div>
+
+<script>
+function toggleAdmin(){
+    document.getElementById("adminLogin").classList.toggle("active");
+}
+</script>
+
+</body>
+</html>
